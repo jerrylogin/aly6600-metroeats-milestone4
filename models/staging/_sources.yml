@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    schema: main_raw
+    schema: "{{ target.schema }}_raw"
     description: >
       Raw MetroEats extract loaded as dbt seeds. Stand-in for an EL load into
       the warehouse. Seed names match business entities, not the fp_ file prefix.

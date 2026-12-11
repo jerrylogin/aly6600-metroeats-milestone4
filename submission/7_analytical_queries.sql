@@ -2,7 +2,8 @@
 -- Analytical queries against the MetroEats star schema (Milestone 3).
 -- Run after: dbt seed && dbt snapshot && dbt run
 -- DuckDB path: final_project/milestone3/metroeats/metroeats.duckdb
--- Schema: main (marts materialize as tables in the default schema).
+-- Schema: main (DuckDB), metroeats (PostgreSQL). On PostgreSQL run:
+-- SET search_path TO metroeats, public;
 
 -- Q1: Ranking — Which restaurants lead delivered merchandise revenue in the
 --     latest 90 dataset days, with dense rank and row number within cuisine?
@@ -23,7 +24,7 @@ restaurant_revenue AS (
     JOIN dim_date AS d ON f.date_key = d.date_key
     CROSS JOIN reporting_period AS p
     WHERE f.order_status = 'Delivered'
-      AND d.date_day >= p.last_day - INTERVAL 89 DAY
+      AND d.date_day >= p.last_day - INTERVAL '89 day'
       AND d.date_day <= p.last_day
     GROUP BY r.cuisine, r.restaurant_name, r.city
 )

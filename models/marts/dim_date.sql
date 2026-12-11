@@ -13,15 +13,15 @@ with spine as (
 dated as (
 
     select
-        cast(strftime(cast(date_day as date), '%Y%m%d') as integer) as date_key,
+        {{ metroeats_date_key('cast(date_day as date)') }} as date_key,
         cast(date_day as date) as date_day,
         extract(year from date_day) as year_number,
         extract(quarter from date_day) as quarter_number,
         extract(month from date_day) as month_number,
-        strftime(cast(date_day as date), '%B') as month_name,
+        {{ metroeats_calendar_label('cast(date_day as date)', 'month') }} as month_name,
         extract(day from date_day) as day_of_month,
         extract(dow from date_day) as day_of_week_number,
-        strftime(cast(date_day as date), '%A') as day_of_week_name,
+        {{ metroeats_calendar_label('cast(date_day as date)', 'day') }} as day_of_week_name,
         case when extract(dow from date_day) in (0, 6) then true else false end as is_weekend
     from spine
 

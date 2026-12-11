@@ -1,2 +1,5 @@
 dbt-core==1.12.7
 dbt-duckdb==1.11.1
+dbt-postgres==1.11.0
+# libpq 17+ supports the system certificate store used by the Neon profile.
+psycopg2-binary==2.9.13

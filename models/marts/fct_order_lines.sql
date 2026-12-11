@@ -23,7 +23,7 @@ joined as (
         line.payment_method,        -- degenerate dimension
         line.order_status,          -- degenerate dimension
 
-        cast(strftime(line.order_date, '%Y%m%d') as integer) as date_key,
+        {{ metroeats_date_key('line.order_date') }} as date_key,
         customer.customer_key,
         restaurant.restaurant_key,
         item.item_key,

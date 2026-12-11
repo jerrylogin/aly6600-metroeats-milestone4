@@ -19,7 +19,7 @@ select
     header.payment_method,           -- degenerate dimension
     header.order_status,             -- degenerate dimension
 
-    cast(strftime(header.order_date, '%Y%m%d') as integer) as date_key,
+    {{ metroeats_date_key('header.order_date') }} as date_key,
     customer.customer_key,
     restaurant.restaurant_key,
     driver.driver_key,
